@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block title %}{{ post.title }} | ZeroToScholar{% endblock %}
+{% block content %}
+<div class="bg-brandcream py-10">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <a href="{% url 'post_list' post.category.id %}" class="text-brandblack hover:text-brandyellow text-sm font-medium mb-6 inline-block">&larr; Back to {{ post.category.name }}</a>
+        
+        <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 mb-8">
+            <h1 class="text-3xl font-extrabold text-brandblack mb-2">{{ post.title }}</h1>
+            <p class="text-sm text-gray-500 mb-6">Posted by {{ post.author.username }} on {{ post.created_at|date:"M d, Y" }}</p>
+            <p class="text-gray-700 leading-relaxed">{{ post.body }}</p>
+        </div>
+
+        <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
+            <h2 class="text-xl font-bold text-brandblack mb-4">Replies ({{ replies.count }})</h2>
+            
+            {% for reply in replies %}
+            <div class="border-b border-gray-100 pb-4 mb-4">
+                <p class="text-sm font-bold text-brandblack">{{ reply.author.username }} <span class="text-gray-400 font-normal text-xs">on {{ reply.created_at|date:"M d, Y" }}</span></p>
+                <p class="text-gray-700 mt-1">{{ reply.body }}</p>
+            </div>
+            {% empty %}
+            <p class="text-gray-500 text-sm">No replies yet. Be the first to reply!</p>
+            {% endfor %}
+
+            {% if user.is_authenticated %}
+            <form method="POST" class="mt-6">
+                {% csrf_token %}
+                <textarea name="body" rows="3" required class="w-full px-3 py-2 border border-gray-200 rounded-lg focus:outline-none focus:border-brandyellow" placeholder="Write your reply..."></textarea>
+                <button type="submit" class="mt-2 bg-brandblack text-white font-bold px-6 py-2 rounded-lg text-sm">Post Reply</button>
+            </form>
+            {% else %}
+            <p class="text-gray-500 text-sm mt-4">Please <a href="/accounts/login/" class="text-brandyellow font-bold">login</a> to reply.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

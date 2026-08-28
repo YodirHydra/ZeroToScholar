@@ -1,0 +1,95 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}ZeroToScholar{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              brandblack: '#1A1A1A',
+              brandyellow: '#F5A623',
+              brandcream: '#FFF8EE',
+            }
+          }
+        }
+      }
+    </script>
+</head>
+<body class="bg-brandcream text-brandblack flex flex-col min-h-screen">
+
+    <nav class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <a href="/" class="flex-shrink-0 flex items-center cursor-pointer">
+                <img src="{% static 'images/logo.jpeg' %}" alt="ZeroToScholar Logo" class="h-10 w-auto">
+                                    </a>
+
+                <div class="hidden md:flex items-center space-x-6">
+                    <a href="/" class="text-brandblack hover:text-brandyellow text-sm font-medium transition">Home</a>
+                    <a href="/scholarships/" class="text-brandblack hover:text-brandyellow text-sm font-medium transition">Scholarships</a>
+                    <a href="/universities/" class="text-brandblack hover:text-brandyellow text-sm font-medium transition">Universities</a> 
+                    <a href="/community/" class="text-brandblack hover:text-brandyellow text-sm font-medium transition">Community</a>
+                    <a href="/academy/" class="text-brandblack hover:text-brandyellow text-sm font-medium transition">Academy</a> <!-- নতুন লাইন -->
+                    <a href="/dashboard/" class="text-brandblack hover:text-brandyellow text-sm font-medium transition">Dashboard</a>
+                </div>
+
+                <div class="hidden md:flex items-center space-x-4">
+                    {% if user.is_authenticated %}
+                        <a href="/dashboard/" class="text-brandblack hover:text-brandyellow text-sm font-medium transition">Dashboard</a>
+                        <a href="/accounts/profile/" class="text-brandblack hover:text-brandyellow text-sm font-medium transition">Profile</a>
+                        <a href="/accounts/logout/" class="px-4 py-2 border border-brandblack text-brandblack rounded-lg font-medium hover:bg-brandblack hover:text-white transition-colors text-sm">Logout</a>
+                    {% else %}
+                        <a href="/accounts/login/" class="px-4 py-2 border border-brandblack text-brandblack rounded-lg font-medium hover:bg-brandblack hover:text-white transition-colors text-sm">Login</a>
+                        <a href="/accounts/signup/" class="px-4 py-2 bg-brandyellow text-brandblack rounded-lg font-medium hover:bg-brandyellow/90 transition-colors text-sm shadow-sm">Sign Up</a>
+                    {% endif %}
+                </div>
+
+                <div class="md:hidden flex items-center" x-data="{ open: false }">
+                    <button @click="open = !open" class="text-brandblack focus:outline-none">
+                        <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div x-show="open" class="md:hidden bg-white border-t border-gray-200" style="display: none;">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="/" class="block px-3 py-2 text-base font-medium text-brandblack hover:text-brandyellow">Home</a>
+                <a href="/scholarships/" class="block px-3 py-2 text-base font-medium text-brandblack hover:text-brandyellow">Scholarships</a>
+                <a href="/dashboard/" class="block px-3 py-2 text-base font-medium text-brandblack hover:text-brandyellow">Dashboard</a>
+                <div class="mt-4 flex flex-col space-y-2 px-3">
+                    {% if user.is_authenticated %}
+                        <a href="/accounts/logout/" class="w-full py-2 border border-brandblack text-center text-brandblack rounded-lg font-medium">Logout</a>
+                    {% else %}
+                        <a href="/accounts/login/" class="w-full py-2 border border-brandblack text-center text-brandblack rounded-lg font-medium">Login</a>
+                        <a href="/accounts/signup/" class="w-full py-2 bg-brandyellow text-center text-brandblack rounded-lg font-medium">Sign Up</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="bg-brandblack text-white mt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 text-center">
+            <div class="flex items-center justify-center mb-4">
+                <span class="font-extrabold text-2xl text-white">ZeroTo</span>
+                <span class="font-extrabold text-2xl text-brandyellow">Scholar</span>
+            </div>
+            <p class="text-gray-400 text-sm">Empowering every student's journey — from first search to dream admission.</p>
+        </div>
+    </footer>
+        <!-- Include Chat Widget -->
+    {% include 'partials/chat_widget.html' %}
+    
+</body>
+</html>

@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+
+{% block title %}Scholarships | ZeroToScholar{% endblock %}
+
+{% block content %}
+<div class="bg-brandcream py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-8 text-center">
+            <h1 class="text-3xl md:text-4xl font-extrabold text-brandblack">Find Your Scholarship</h1>
+            <p class="text-gray-600 mt-2">Filter by degree, funding, and destination.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+            <aside class="lg:col-span-1">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 sticky top-20">
+                    <h3 class="font-bold text-lg text-brandblack mb-4">Filters</h3>
+                    <form method="GET" class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Destination</label>
+                            <input type="text" name="study_destination" placeholder="e.g. USA" class="w-full px-3 py-2 border border-gray-200 rounded-lg focus:outline-none focus:border-brandyellow text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Degree Level</label>
+                            <select name="degree_level" class="w-full px-3 py-2 border border-gray-200 rounded-lg focus:outline-none focus:border-brandyellow text-sm bg-white">
+                                <option value="">All</option>
+                                {% for degree, label in degrees %}<option value="{{ degree }}">{{ label }}</option>{% endfor %}
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Funding Type</label>
+                            <select name="funding_type" class="w-full px-3 py-2 border border-gray-200 rounded-lg focus:outline-none focus:border-brandyellow text-sm bg-white">
+                                <option value="">All</option>
+                                {% for funding, label in fundings %}<option value="{{ funding }}">{{ label }}</option>{% endfor %}
+                            </select>
+                        </div>
+                        <button type="submit" class="w-full bg-brandblack text-white py-2 rounded-lg font-medium hover:bg-brandblack/90">Apply Filters</button>
+                        <a href="/scholarships/" class="block text-center w-full text-sm text-gray-500 hover:text-brandblack mt-2">Clear Filters</a>
+                    </form>
+                </div>
+            </aside>
+
+            <div class="lg:col-span-3 space-y-8">
+                {% if sponsored_scholarships %}
+                <div>
+                    <h2 class="text-xl font-bold text-brandblack mb-4">⭐ Sponsored Scholarships</h2>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        {% for scholarship in sponsored_scholarships %}
+                        <div class="bg-white p-6 rounded-2xl shadow-sm border-2 border-brandyellow relative">
+                            <span class="absolute top-4 right-4 bg-brandyellow text-brandblack text-xs font-bold px-2 py-1 rounded-full">Sponsored</span>
+                            <h3 class="font-bold text-lg text-brandblack pr-16">{{ scholarship.title }}</h3>
+                            <p class="text-sm text-gray-500 mt-1">{{ scholarship.organization_name }}</p>
+                            <div class="mt-4 flex flex-wrap gap-2 text-xs">
+                                <span class="bg-gray-100 px-2 py-1 rounded-full">{{ scholarship.study_destination }}</span>
+                                <span class="bg-gray-100 px-2 py-1 rounded-full">{{ scholarship.degree_level }}</span>
+                                <span class="bg-gray-100 px-2 py-1 rounded-full">{{ scholarship.funding_type }}</span>
+                            </div>
+                            <div class="mt-4 flex justify-between items-center">
+                                <div class="text-sm">
+                                    <span class="font-bold text-brandblack">Deadline:</span> 
+                                    <span class="text-red-500 font-medium">{% if scholarship.days_left > 0 %}{{ scholarship.days_left }} days left{% else %}Expired{% endif %}</span>
+                                </div>
+                                <a href="{% url 'scholarship_detail' scholarship.id %}" class="bg-brandyellow text-brandblack text-sm font-semibold px-4 py-2 rounded-lg hover:bg-brandyellow/90">Apply Now</a>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+
+                <div>
+                    <h2 class="text-xl font-bold text-brandblack mb-4">All Scholarships</h2>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        {% for scholarship in scholarships %}
+                        <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
+                            <h3 class="font-bold text-lg text-brandblack">{{ scholarship.title }}</h3>
+                            <p class="text-sm text-gray-500 mt-1">{{ scholarship.organization_name }}</p>
+                            <div class="mt-4 flex flex-wrap gap-2 text-xs">
+                                <span class="bg-gray-100 px-2 py-1 rounded-full">🎓 {{ scholarship.study_destination }}</span>
+                                <span class="bg-gray-100 px-2 py-1 rounded-full">📚 {{ scholarship.degree_level }}</span>
+                                <span class="bg-gray-100 px-2 py-1 rounded-full">💰 {{ scholarship.funding_type }}</span>
+                            </div>
+                            <div class="mt-4 flex justify-between items-center">
+                                <div class="text-sm">
+                                    <span class="font-bold text-brandblack">Deadline:</span> 
+                                    <span class="text-red-500 font-medium">{% if scholarship.days_left > 0 %}{{ scholarship.days_left }} days left{% else %}Expired{% endif %}</span>
+                                </div>
+                                <a href="{% url 'scholarship_detail' scholarship.id %}" class="bg-brandblack text-white text-sm font-semibold px-4 py-2 rounded-lg hover:bg-brandblack/90">Apply Now</a>
+                            </div>
+                        </div>
+                        {% empty %}
+                        <div class="col-span-2 bg-white p-10 rounded-2xl text-center text-gray-500 border border-dashed">
+                            No scholarships found. Try changing filters.
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

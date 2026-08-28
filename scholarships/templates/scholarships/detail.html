@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ scholarship.title }} | ZeroToScholar{% endblock %}
+
+{% block content %}
+<div class="bg-brandcream py-10">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <a href="/scholarships/" class="text-brandblack hover:text-brandyellow text-sm font-medium mb-6 inline-block">&larr; Back to Scholarships</a>
+        
+        <div class="bg-white p-8 rounded-3xl shadow-sm border border-gray-100 mb-8">
+            <div class="flex flex-wrap gap-2 mb-4">
+                <span class="bg-gray-100 px-3 py-1 rounded-full text-sm">{{ scholarship.study_destination }}</span>
+                <span class="bg-gray-100 px-3 py-1 rounded-full text-sm">{{ scholarship.degree_level }}</span>
+                <span class="bg-brandyellow/20 text-brandblack px-3 py-1 rounded-full text-sm font-bold">{{ scholarship.funding_type }}</span>
+            </div>
+            <h1 class="text-3xl md:text-4xl font-extrabold text-brandblack">{{ scholarship.title }}</h1>
+            <p class="text-lg text-gray-500 mt-2">{{ scholarship.organization_name }}</p>
+            
+            <div class="mt-6 flex flex-col sm:flex-row gap-4 border-t border-gray-100 pt-6">
+                <div>
+                    <p class="text-sm text-gray-500">Funding Amount</p>
+                    <p class="text-xl font-bold text-brandblack">{{ scholarship.funding_amount|default:"Full Coverage" }}</p>
+                </div>
+                <div>
+                    <p class="text-sm text-gray-500">Deadline</p>
+                    <p class="text-xl font-bold text-red-500">{{ scholarship.deadline }}</p>
+                </div>
+                <div class="flex-grow"></div>
+                <div class="flex flex-col gap-2">
+                    <button class="bg-brandyellow text-brandblack font-bold px-8 py-3 rounded-full hover:bg-brandyellow/90 transition-colors text-center">Apply Now</button>
+                    <form method="POST" action="/dashboard/">
+                        {% csrf_token %}
+                        <input type="hidden" name="scholarship_id" value="{{ scholarship.id }}">
+                        <button type="submit" class="w-full bg-white border border-brandblack text-brandblack font-bold px-8 py-3 rounded-full hover:bg-gray-100 transition-colors text-center">Save to Dashboard</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <div class="lg:col-span-2 space-y-8">
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
+                    <h2 class="text-2xl font-bold text-brandblack mb-4">Overview</h2>
+                    <p class="text-gray-700 leading-relaxed">{{ scholarship.description }}</p>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
+                    <h2 class="text-2xl font-bold text-brandblack mb-4">Eligibility</h2>
+                    <ul class="space-y-3 text-gray-700">
+                        <li class="flex items-start"><span class="text-brandyellow mr-2">✔</span> Eligible Countries: {{ scholarship.country_eligibility }}</li>
+                        <li class="flex items-start"><span class="text-brandyellow mr-2">✔</span> Degree Required: {{ scholarship.degree_level }}</li>
+                        <li class="flex items-start"><span class="text-brandyellow mr-2">✔</span> Subject Area: {{ scholarship.subject_area }}</li>
+                    </ul>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
+                    <h2 class="text-2xl font-bold text-brandblack mb-4">Required Documents</h2>
+                    <ul class="divide-y divide-gray-100">
+                        {% for doc in documents %}
+                        <li class="py-3 flex justify-between items-center">
+                            <span class="text-gray-700 font-medium">{{ doc.document_name }} {% if not doc.is_required %}<span class="text-xs text-gray-400">(Optional)</span>{% endif %}</span>
+                            <button class="text-sm border border-brandblack px-3 py-1 rounded-lg hover:bg-brandblack hover:text-white transition-colors">Upload</button>
+                        </li>
+                        {% empty %}
+                        <p class="text-gray-500 text-sm">No specific documents listed.</p>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+            <div class="lg:col-span-1 space-y-8">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 sticky top-20">
+                    <h3 class="text-xl font-bold text-brandblack mb-6">Application Timeline</h3>
+                    {% if timeline %}
+                    <div class="space-y-6 relative">
+                        <div class="absolute left-2 top-2 h-full w-px bg-gray-200"></div>
+                        <div class="flex items-start relative"><div class="w-4 h-4 bg-brandblack rounded-full mt-1 z-10 ring-4 ring-white"></div><div class="ml-6"><p class="font-semibold text-brandblack">Application Deadline</p><p class="text-sm text-gray-500">{{ timeline.submission_date|default:"To be announced" }}</p></div></div>
+                        <div class="flex items-start relative"><div class="w-4 h-4 bg-gray-300 rounded-full mt-1 z-10 ring-4 ring-white"></div><div class="ml-6"><p class="font-semibold text-brandblack">Shortlist</p><p class="text-sm text-gray-500">{{ timeline.shortlist_date|default:"To be announced" }}</p></div></div>
+                        <div class="flex items-start relative"><div class="w-4 h-4 bg-gray-300 rounded-full mt-1 z-10 ring-4 ring-white"></div><div class="ml-6"><p class="font-semibold text-brandblack">Interview</p><p class="text-sm text-gray-500">{{ timeline.interview_date|default:"To be announced" }}</p></div></div>
+                        <div class="flex items-start relative"><div class="w-4 h-4 bg-gray-300 rounded-full mt-1 z-10 ring-4 ring-white"></div><div class="ml-6"><p class="font-semibold text-brandblack">Final Result</p><p class="text-sm text-gray-500">{{ timeline.result_date|default:"To be announced" }}</p></div></div>
+                    </div>
+                    {% else %}
+                    <p class="text-gray-500 text-sm">Timeline details will be updated soon.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

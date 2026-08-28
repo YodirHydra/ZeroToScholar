@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ university.name }} | ZeroToScholar{% endblock %}
+
+{% block content %}
+<div class="bg-brandcream py-10">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <a href="/universities/" class="text-brandblack hover:text-brandyellow text-sm font-medium mb-6 inline-block">&larr; Back to Universities</a>
+        
+        <div class="bg-white p-8 rounded-3xl shadow-sm border border-gray-100 mb-8">
+            <div class="flex flex-col md:flex-row items-center md:items-start gap-6">
+                {% if university.logo %}
+                    <img src="{{ university.logo.url }}" alt="{{ university.name }}" class="w-32 h-32 object-contain">
+                {% else %}
+                    <div class="w-32 h-32 bg-gray-100 rounded-full flex items-center justify-center text-5xl">🏫</div>
+                {% endif %}
+                <div class="text-center md:text-left">
+                    <h1 class="text-3xl md:text-4xl font-extrabold text-brandblack">{{ university.name }}</h1>
+                    <p class="text-lg text-gray-500 mt-2">{{ university.city }}, {{ university.country }}</p>
+                    {% if university.ranking %}
+                    <span class="inline-block mt-2 bg-brandyellow/20 text-brandblack text-sm font-bold px-3 py-1 rounded-full">World Rank #{{ university.ranking }}</span>
+                    {% endif %}
+                    <a href="{{ university.website_url }}" target="_blank" class="block md:inline-block mt-4 bg-brandyellow text-brandblack font-bold px-6 py-2 rounded-full hover:bg-brandyellow/90">Visit Official Website</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
+            <h2 class="text-2xl font-bold text-brandblack mb-4">About the University</h2>
+            <p class="text-gray-700 leading-relaxed">{{ university.description }}</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

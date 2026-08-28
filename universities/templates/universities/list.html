@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block title %}Universities | ZeroToScholar{% endblock %}
+
+{% block content %}
+<div class="bg-brandcream py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-8 text-center">
+            <h1 class="text-3xl md:text-4xl font-extrabold text-brandblack">Explore Universities</h1>
+            <p class="text-gray-600 mt-2">Find your dream institution worldwide.</p>
+        </div>
+
+        <div class="mb-8 flex justify-center">
+            <form method="GET" class="flex w-full max-w-md">
+                <input type="text" name="country" placeholder="Search by country (e.g. USA, UK)" class="flex-grow px-4 py-2 border border-gray-200 rounded-l-lg focus:outline-none focus:border-brandyellow text-sm">
+                <button type="submit" class="bg-brandblack text-white px-6 py-2 rounded-r-lg font-medium text-sm">Search</button>
+            </form>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {% for uni in universities %}
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow text-center">
+                {% if uni.logo %}
+                    <img src="{{ uni.logo.url }}" alt="{{ uni.name }}" class="w-20 h-20 mx-auto mb-4 object-contain">
+                {% else %}
+                    <div class="w-20 h-20 mx-auto mb-4 bg-gray-100 rounded-full flex items-center justify-center text-3xl">🏫</div>
+                {% endif %}
+                <h3 class="font-bold text-lg text-brandblack">{{ uni.name }}</h3>
+                <p class="text-sm text-gray-500 mt-1">{{ uni.city }}, {{ uni.country }}</p>
+                {% if uni.ranking %}
+                <span class="inline-block mt-2 bg-brandyellow/20 text-brandblack text-xs font-bold px-2 py-1 rounded-full">Rank #{{ uni.ranking }}</span>
+                {% endif %}
+                <a href="{% url 'university_detail' uni.id %}" class="block mt-4 bg-brandblack text-white text-sm font-semibold py-2 rounded-lg hover:bg-brandblack/90">View Profile</a>
+            </div>
+            {% empty %}
+            <div class="col-span-3 bg-white p-10 rounded-2xl text-center text-gray-500 border border-dashed">
+                No universities found. Try a different search.
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

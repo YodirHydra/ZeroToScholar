@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block title %}ZeroToScholar | Your Journey Starts Here{% endblock %}
+
+{% block content %}
+<section class="bg-brandcream py-16 md:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-12 items-center">
+        <div class="text-center md:text-left">
+            <h1 class="text-4xl md:text-6xl font-extrabold text-brandblack leading-tight tracking-tight">
+                From Zero To <span class="text-brandyellow">Scholar.</span>
+            </h1>
+            <p class="mt-6 text-lg text-gray-700 max-w-xl mx-auto md:mx-0">
+                Discover scholarships, explore universities, prepare for exams, and achieve your dreams — all in one place.
+            </p>
+            <div class="mt-8 flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+                <a href="/scholarships/" class="bg-brandblack text-white font-semibold px-8 py-3 rounded-full hover:bg-brandblack/90 transition-colors shadow-md text-center">
+                    Find Scholarships
+                </a>
+                <a href="/accounts/signup/" class="border border-brandblack text-brandblack font-semibold px-8 py-3 rounded-full hover:bg-brandblack hover:text-white transition-colors text-center">
+                    Create Account
+                </a>
+            </div>
+        </div>
+        <div class="hidden md:flex justify-center">
+            <div class="relative w-full max-w-md aspect-square">
+                <div class="absolute top-10 right-10 w-64 h-64 bg-brandyellow rounded-full opacity-20 blur-3xl"></div>
+                <div class="relative bg-white p-8 rounded-3xl shadow-xl border border-gray-100 h-full flex flex-col items-center justify-center">
+                   <div class="relative mb-6">
+                       <span class="text-8xl font-extrabold text-brandblack">0</span>
+                       <span class="absolute -top-4 left-1/2 -translate-x-1/2 text-5xl">🎓</span>
+                       <span class="absolute top-0 right-0 text-3xl">⭐</span>
+                   </div>
+                   <h3 class="font-extrabold text-2xl text-brandblack">Your Global Education Map</h3>
+                   <p class="text-gray-500 mt-2 text-sm text-center">Track flights, funds, and futures.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

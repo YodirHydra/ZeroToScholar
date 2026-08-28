@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+{% block title %}My Dashboard | ZeroToScholar{% endblock %}
+{% block content %}
+<div class="bg-brandcream py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h1 class="text-3xl font-extrabold text-brandblack mb-8">My Dashboard</h1>
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <div class="lg:col-span-2 space-y-8">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                    <h2 class="text-xl font-bold text-brandblack mb-4">Saved Scholarships</h2>
+                    <div class="space-y-3">
+                        {% for item in saved_scholarships %}
+                        <div class="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                            <span class="font-medium text-brandblack">{{ item.scholarship.title }}</span>
+                            <a href="/scholarships/{{ item.scholarship.id }}/" class="text-sm text-brandyellow font-bold">View</a>
+                        </div>
+                        {% empty %}
+                        <p class="text-gray-500 text-sm">No scholarships saved yet.</p>
+                        {% endfor %}
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                    <h2 class="text-xl font-bold text-brandblack mb-4">Applied Scholarships</h2>
+                    <div class="space-y-3">
+                        {% for app in applications %}
+                        <div class="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                            <span class="font-medium text-brandblack">{{ app.scholarship.title }}</span>
+                            <span class="text-xs bg-brandblack text-white px-2 py-1 rounded-full">{{ app.status }}</span>
+                        </div>
+                        {% empty %}
+                        <p class="text-gray-500 text-sm">You haven't applied to any scholarships yet.</p>
+                        {% endfor %}
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                    <h2 class="text-xl font-bold text-brandblack mb-4">Document Center</h2>
+                    <form method="POST" enctype="multipart/form-data" class="bg-gray-50 p-4 rounded-lg mb-4">
+                        {% csrf_token %}
+                        <div class="flex flex-col sm:flex-row gap-3">
+                            <select name="doc_type" class="flex-grow px-3 py-2 border border-gray-200 rounded-lg bg-white text-sm">
+                                <option value="CV">CV</option><option value="Transcript">Transcript</option><option value="SOP">SOP</option><option value="Recommendation Letter">Recommendation Letter</option>
+                            </select>
+                            <input type="file" name="file" required class="flex-grow text-sm">
+                            <button type="submit" class="bg-brandblack text-white px-4 py-2 rounded-lg text-sm font-medium">Upload</button>
+                        </div>
+                    </form>
+                    <div class="space-y-2">
+                        {% for doc in documents %}
+                        <div class="flex items-center justify-between p-2 border-b border-gray-100">
+                            <span class="text-sm text-gray-700">{{ doc.document_type }}</span>
+                            <a href="{{ doc.file.url }}" target="_blank" class="text-sm text-brandyellow font-bold">View File</a>
+                        </div>
+                        {% empty %}
+                        <p class="text-gray-500 text-sm">No documents uploaded yet.</p>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+            <div class="lg:col-span-1 space-y-8">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                    <h2 class="text-xl font-bold text-brandblack mb-2">Profile Overview</h2>
+                    <p class="text-sm text-gray-500 mb-4">{{ user.username }}</p>
+                    <div class="w-full bg-gray-200 rounded-full h-2.5 mb-2">
+                        <div class="bg-brandyellow h-2.5 rounded-full" style="width: {{ completion }}%"></div>
+                    </div>
+                    <p class="text-sm text-gray-600 mb-4">{{ completion }}% Complete</p>
+                    <a href="/accounts/profile/" class="block text-center w-full bg-brandyellow text-brandblack font-bold py-2 rounded-lg hover:bg-brandyellow/90">Edit Profile</a>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                    <h2 class="text-xl font-bold text-brandblack mb-4">Recommended</h2>
+                    <div class="space-y-3">
+                        {% for sch in recommended %}
+                        <div class="p-3 bg-gray-50 rounded-lg">
+                            <p class="font-medium text-brandblack text-sm">{{ sch.title }}</p>
+                            <a href="/scholarships/{{ sch.id }}/" class="text-xs text-brandyellow font-bold">View Details</a>
+                        </div>
+                        {% empty %}
+                        <p class="text-gray-500 text-sm">No recommendations yet.</p>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

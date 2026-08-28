@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}{{ category.name }} | ZeroToScholar{% endblock %}
+{% block content %}
+<div class="bg-brandcream py-10">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <a href="/community/" class="text-brandblack hover:text-brandyellow text-sm font-medium mb-6 inline-block">&larr; Back to Categories</a>
+        <div class="flex justify-between items-center mb-8">
+            <h1 class="text-3xl font-extrabold text-brandblack">{{ category.name }}</h1>
+            <a href="{% url 'create_post' category.id %}" class="bg-brandyellow text-brandblack font-bold px-4 py-2 rounded-lg text-sm">New Post</a>
+        </div>
+        <div class="space-y-4">
+            {% for post in posts %}
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                <a href="{% url 'post_detail' post.id %}" class="text-lg font-bold text-brandblack hover:text-brandyellow">{{ post.title }}</a>
+                <p class="text-sm text-gray-500 mt-1">by {{ post.author.username }} on {{ post.created_at|date:"M d, Y" }}</p>
+            </div>
+            {% empty %}
+            <div class="bg-white p-10 rounded-2xl text-center text-gray-500 border border-dashed">No posts in this category yet.</div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}
